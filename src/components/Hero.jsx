@@ -1,6 +1,71 @@
 import { motion } from 'framer-motion';
-import { FiDroplet, FiHeart, FiAnchor } from 'react-icons/fi';
-import chatgptHero from '../assets/chatgpt_hero.png';
+import chatgpt_hero from '../assets/chatgpt_hero.png';
+
+// Custom SVG Blue Flower styled as the decorative floral elements in the reference image
+const BlueFlower = ({ className, delay = 0, scale = 1 }) => (
+  <motion.svg
+    animate={{
+      y: [0, -4, 0],
+      rotate: [0, 1.5, 0],
+    }}
+    transition={{
+      duration: 6,
+      delay,
+      repeat: Infinity,
+      ease: "easeInOut"
+    }}
+    viewBox="0 0 200 200"
+    className={`${className} pointer-events-none select-none z-0`}
+    style={{ transform: `scale(${scale})` }}
+  >
+    <defs>
+      <radialGradient id="petalGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stopColor="#0c4a6e" stopOpacity="0.85" />
+        <stop offset="60%" stopColor="#1e3a8a" stopOpacity="0.7" />
+        <stop offset="90%" stopColor="#172554" stopOpacity="0.3" />
+        <stop offset="100%" stopColor="#02020a" stopOpacity="0" />
+      </radialGradient>
+      <radialGradient id="centerPistil" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stopColor="#d97706" stopOpacity="1" />
+        <stop offset="40%" stopColor="#92400e" stopOpacity="0.7" />
+        <stop offset="100%" stopColor="#0f172a" stopOpacity="0" />
+      </radialGradient>
+    </defs>
+    
+    <g transform="translate(100, 100)">
+      {/* Dynamic petal rotation layers to simulate chrysanthemum/dahlia depth */}
+      {[...Array(16)].map((_, i) => (
+        <path
+          key={i}
+          d="M 0 0 C -25 -55 25 -55 0 0 Z"
+          fill="url(#petalGlow)"
+          transform={`rotate(${i * 22.5})`}
+        />
+      ))}
+      {[...Array(12)].map((_, i) => (
+        <path
+          key={i}
+          d="M 0 0 C -18 -38 18 -38 0 0 Z"
+          fill="#1e40af"
+          opacity="0.8"
+          transform={`rotate(${i * 30 + 15}) scale(0.8)`}
+        />
+      ))}
+      {[...Array(12)].map((_, i) => (
+        <path
+          key={i}
+          d="M 0 0 C -12 -28 12 -28 0 0 Z"
+          fill="#3b82f6"
+          opacity="0.9"
+          transform={`rotate(${i * 30 + 7.5}) scale(0.6)`}
+        />
+      ))}
+      
+      <circle cx="0" cy="0" r="14" fill="url(#centerPistil)" />
+      <circle cx="0" cy="0" r="5" fill="#f59e0b" />
+    </g>
+  </motion.svg>
+);
 
 export default function Hero() {
   const handleScrollDown = () => {
@@ -13,213 +78,103 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative w-full h-screen bg-[#02020a] overflow-hidden flex items-center justify-center">
+    <section className="relative w-full min-h-screen bg-[#02020a] overflow-hidden flex flex-col justify-between pt-28 pb-24 px-6 sm:px-12 md:px-20 select-none">
       
-      {/* Background Campaign Visual (Uploaded reference screenshot) */}
-      <div className="absolute inset-0 w-full h-full z-0 pointer-events-none select-none">
-        <img 
-          src={chatgptHero} 
-          className="w-full h-full object-cover object-center opacity-70" 
-          alt="CELÉRO Perfume Campaign Campaign"
-        />
-        {/* Soft atmospheric gradient masking to merge image edges into the dark layout */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#02020a] via-transparent to-[#02020a]/75" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#02020a]/20 via-transparent to-[#02020a]/20" />
+      {/* Background cinematic spot glow */}
+      <div className="absolute top-[35%] left-[50%] -translate-x-1/2 w-[350px] sm:w-[600px] h-[350px] sm:h-[600px] bg-blue-700/5 rounded-full blur-[100px] sm:blur-[220px] pointer-events-none" />
+
+      {/* TOP HEADER: Pre-header tagline */}
+      <motion.div
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 0.8, y: 0 }}
+        transition={{ duration: 1.2 }}
+        className="w-full text-center z-10"
+      >
+        <span className="font-serif italic text-xs sm:text-sm text-gray-400 tracking-[0.15em] uppercase">
+          The Depth of Luxury, The Essence of Power
+        </span>
+      </motion.div>
+
+      {/* UPPER SECTION: Perfume Bottle & Vertically Stacked Flowers */}
+      <div className="relative w-full flex justify-center items-center flex-grow py-8 z-10">
+        
+        {/* Product Visual Cluster */}
+        <div className="relative flex justify-center items-center h-[42vh] sm:h-[48vh] w-full max-w-[280px] sm:max-w-[340px]">
+          
+          {/* Subtle cyan glow halo behind bottle */}
+          <div className="absolute w-[180px] h-[260px] bg-cyan-500/15 rounded-full blur-[70px] pointer-events-none" />
+
+          {/* Floating Perfume Bottle */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
+            className="relative z-[-100] cursor-pointer z-10 flex justify-center items-center w-full h-full"
+          >
+            <motion.img
+              src={chatgpt_hero}
+              alt="CELÉRO Luxury Perfume"
+              animate={{
+                y: [0, -8, 0],
+              }}
+              transition={{
+                duration: 6,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className="h-full object-contain drop-shadow-[0_15px_30px_rgba(0,0,0,0.85)] filter brightness-105 contrast-105"
+            />
+          </motion.div>
+
+        </div>
       </div>
 
-      {/* HERO TEXT OVERLAY */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center z-20 px-4">
+      {/* LOWER SECTION: Typographic layout */}
+      <div className="w-full max-w-7xl  flex flex-col md:flex-row md:items-end justify-between gap-10 z-10 mb-6 md:mb-10">
         
-        {/* TOP TAGLINE */}
-        <motion.p 
-          initial={{ opacity: 0, y: -15 }}
-          animate={{ opacity: 0.9, y: 0 }}
-          transition={{ duration: 1.2 }}
-          className="text-white/90 italic tracking-wide text-sm md:text-lg font-serif mb-2 md:mb-4 text-center"
-        >
-          The Depth of Luxury, The Essence of Power
-        </motion.p>
+        {/* Left Side: Stacked Headings & Description Paragraph */}
+        <div className="flex flex-col text-left max-w-xl">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col"
+          >
+            <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl font-light tracking-[0.08em] text-white uppercase leading-none">
+              CELÉRO
+            </h1>
+            <h2 className="font-serif text-5xl sm:text-6xl md:text-7xl font-light tracking-[0.08em] text-cyan-400 uppercase leading-none mt-1">
+              L'ÉLIXIR
+            </h2>
+          </motion.div>
 
-        {/* HUGE BACKGROUND TEXT */}
-        <motion.h1
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 0.7 }}
+            transition={{ duration: 1.2, delay: 0.4 }}
+            className="font-sans text-xs sm:text-sm text-gray-400 font-light leading-relaxed max-w-md mt-6"
+          >
+            The Depths Of The Ocean And The Heights Of Sophistication—Where Freshness Meets Intensity, And Allure Lasts Forever.
+          </motion.p>
+        </div>
+
+        {/* Right Side: Rectangular CTA Button matching the reference photo's layout */}
+        <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
-          className="
-            relative
-            text-[5rem]
-            sm:text-[7rem]
-            md:text-[10rem]
-            lg:text-[14rem]
-            xl:text-[16rem]
-            leading-none
-            font-serif
-            text-white
-            tracking-wide
-            drop-shadow-[0_0_30px_rgba(255,255,255,0.15)]
-            select-none
-            text-center
-          "
+          transition={{ duration: 1.2, delay: 0.6 }}
+          className="flex justify-start md:justify-end"
         >
-          CELÉRO
-        </motion.h1>
-
-        {/* LEFT GLASS CARD */}
-        <motion.div
-          initial={{ opacity: 0, x: -35 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1.4, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="
-            absolute
-            left-4
-            md:left-12
-            bottom-24
-            md:bottom-32
-            max-w-[320px]
-            backdrop-blur-xl
-            bg-white/5
-            border border-white/10
-            rounded-[30px]
-            p-6
-            shadow-2xl
-            hidden md:block
-            text-left
-          "
-        >
-          <p className="text-white/80 text-sm md:text-lg leading-relaxed font-serif">
-            The Depths Of The Ocean And The Heights Of Sophistication—
-            Where Freshness Meets Intensity, And Allure Lasts Forever.
-          </p>
-
           <button
             onClick={handleScrollDown}
-            className="
-              mt-6
-              w-full
-              bg-white
-              text-black
-              rounded-full
-              py-3
-              text-sm
-              md:text-base
-              font-semibold
-              hover:scale-105
-              transition-all
-              duration-500
-              cursor-pointer
-            "
+            className="w-full sm:w-auto bg-cyan-400 hover:bg-cyan-300 text-black font-sans text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] px-12 py-4.5 transition-all duration-500 hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(6,182,212,0.25)] cursor-pointer"
           >
             Discover the Essence
           </button>
         </motion.div>
 
-        {/* NOTE CARDS */}
-        <motion.div
-          initial={{ opacity: 0, x: 35 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1.4, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="
-            absolute
-            right-4
-            md:right-12
-            bottom-20
-            md:bottom-28
-            flex
-            gap-3
-            backdrop-blur-xl
-            bg-white/5
-            border border-white/10
-            rounded-[25px]
-            p-4
-            shadow-2xl
-            hidden md:flex
-          "
-        >
-          {["Top Note", "Heart Note", "Base Note"].map((item, index) => (
-            <div
-              key={index}
-              className="
-                w-[90px]
-                md:w-[120px]
-                h-[90px]
-                md:h-[110px]
-                rounded-2xl
-                bg-white/5
-                border border-white/10
-                flex
-                flex-col
-                items-center
-                justify-center
-                text-center
-                hover:scale-105
-                transition-all
-                duration-500
-                cursor-pointer
-              "
-            >
-              <div className="w-10 h-10 rounded-full bg-white/10 mb-2 flex items-center justify-center text-cyan-400">
-                {item === "Top Note" && <FiDroplet className="w-4 h-4" />}
-                {item === "Heart Note" && <FiHeart className="w-4 h-4" />}
-                {item === "Base Note" && <FiAnchor className="w-4 h-4" />}
-              </div>
-
-              <p className="text-white text-xs md:text-sm font-serif">
-                {item}
-              </p>
-            </div>
-          ))}
-        </motion.div>
-
-        {/* MOBILE STACK: Displays cards clean at the bottom on narrow screens */}
-        <div className="flex flex-col gap-4 w-full px-4 absolute bottom-24 md:hidden">
-          <div className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-[24px] p-5 shadow-2xl text-center">
-            <p className="text-white/80 text-sm leading-relaxed font-serif">
-              The Depths Of The Ocean And The Heights Of Sophistication—Where Freshness Meets Intensity, And Allure Lasts Forever.
-            </p>
-            <button 
-              onClick={handleScrollDown}
-              className="mt-4 w-full bg-white text-black rounded-full py-2.5 text-xs font-semibold hover:scale-105 transition-all duration-300"
-            >
-              Discover the Essence
-            </button>
-          </div>
-          
-          <div className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-[20px] p-3 flex gap-2 justify-center shadow-2xl">
-            {["Top Note", "Heart Note", "Base Note"].map((item, index) => (
-              <div key={index} className="px-3 py-2 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2">
-                <div className="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center text-cyan-400">
-                  {item === "Top Note" && <FiDroplet className="w-3 h-3" />}
-                  {item === "Heart Note" && <FiHeart className="w-3 h-3" />}
-                  {item === "Base Note" && <FiAnchor className="w-3 h-3" />}
-                </div>
-                <span className="text-white text-[10px] font-serif">{item}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* SCROLL INDICATOR */}
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 0.9 }}
-          transition={{ delay: 0.8 }}
-          className="absolute bottom-6 flex flex-col items-center cursor-pointer z-20"
-          onClick={handleScrollDown}
-        >
-          <p className="text-white/80 text-sm tracking-[0.2em] mb-2 uppercase text-[9px] font-sans">
-            Scroll to Explore
-          </p>
-
-          <div className="w-6 h-10 rounded-full border border-white/30 flex justify-center p-1">
-            <motion.div 
-              animate={{ y: [0, 8, 0] }}
-              transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-              className="w-1 h-3 rounded-full bg-white" 
-            />
-          </div>
-        </motion.div>
-
       </div>
+
     </section>
   );
 }
