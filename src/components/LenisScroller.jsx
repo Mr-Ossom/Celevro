@@ -3,6 +3,8 @@ import Lenis from 'lenis';
 
 export default function LenisScroller() {
   useEffect(() => {
+    let animationFrameId;
+
     const lenis = new Lenis({
       duration: 1.4,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -15,15 +17,16 @@ export default function LenisScroller() {
 
     function raf(time) {
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      animationFrameId = requestAnimationFrame(raf);
     }
 
-    requestAnimationFrame(raf);
+    animationFrameId = requestAnimationFrame(raf);
 
     // Expose lenis globally for other animations (like GSAP ScrollTrigger) to sync with it
     window.lenis = lenis;
 
     return () => {
+      cancelAnimationFrame(animationFrameId);
       lenis.destroy();
       window.lenis = null;
     };

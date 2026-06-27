@@ -13,6 +13,8 @@ export default function Story() {
   const parallaxImgRef = useRef(null);
 
   useEffect(() => {
+    if (!sectionRef.current || !parallaxImgRef.current || !textRef.current || !cardsRef.current) return;
+
     // Parallax scroll on story image
     const parallax = gsap.fromTo(parallaxImgRef.current,
       { y: -40 },
