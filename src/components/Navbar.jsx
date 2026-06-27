@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiMenu, FiX, FiShoppingBag } from 'react-icons/fi';
+import { scrollToSection } from '../utils/scrollToSection';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -25,17 +26,10 @@ export default function Navbar() {
     { name: 'Testimonials', href: '#testimonials' },
   ];
 
-  const scrollToSection = (e, id) => {
+  const handleNavClick = (e, id) => {
     e.preventDefault();
     setIsOpen(false);
-    const target = document.querySelector(id);
-    if (target) {
-      if (window.lenis) {
-        window.lenis.scrollTo(target, { offset: -80 });
-      } else {
-        target.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
+    scrollToSection(id);
   };
 
   return (
@@ -55,7 +49,7 @@ export default function Navbar() {
               <a
                 key={link.name}
                 href={link.href}
-                onClick={(e) => scrollToSection(e, link.href)}
+                onClick={(e) => handleNavClick(e, link.href)}
                 className="font-sans text-xs tracking-[0.2em] text-gray-400 hover:text-cyan-400 transition-all duration-300 uppercase relative py-2 group"
               >
                 {link.name}
@@ -114,7 +108,7 @@ export default function Navbar() {
                   transition={{ delay: idx * 0.1 }}
                   key={link.name}
                   href={link.href}
-                  onClick={(e) => scrollToSection(e, link.href)}
+                  onClick={(e) => handleNavClick(e, link.href)}
                   className="font-serif text-3xl tracking-[0.15em] text-white hover:text-cyan-400 transition-all uppercase"
                 >
                   {link.name}

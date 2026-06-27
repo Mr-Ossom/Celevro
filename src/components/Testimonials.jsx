@@ -1,4 +1,6 @@
 import { motion } from 'framer-motion';
+import SectionHeader from './SectionHeader';
+import BackgroundGlow from './BackgroundGlow';
 
 export default function Testimonials() {
   const testimonials = [
@@ -32,21 +34,19 @@ export default function Testimonials() {
       id="testimonials" 
       className="relative w-full py-24 bg-[#02020a] overflow-hidden border-t border-white/5"
     >
-      {/* Background soft ambient glows */}
-      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[350px] h-[350px] bg-cyan-500/5 rounded-full blur-[140px] pointer-events-none" />
+      <BackgroundGlow className="top-1/2 left-1/4 -translate-y-1/2 w-[350px] h-[350px] bg-cyan-500/5 blur-[140px]" />
 
       <div className="max-w-7xl mx-auto flex flex-col gap-16">
         
         {/* Section Header */}
-        <div className="flex flex-col items-center text-center gap-4 px-6">
-          <span className="font-sans text-[10px] text-cyan-400 tracking-[0.3em] uppercase font-bold">L'ÉVALUATION ÉLÉGANTE</span>
-          <h2 className="font-serif text-4xl md:text-5xl text-white tracking-wide">
-            Resonance & Acclaim
-          </h2>
-          <p className="font-sans text-sm text-gray-400 max-w-lg leading-relaxed font-light">
-            Read the experiences of modern curators who have made CELÉRO their signature olfactory statement.
-          </p>
-        </div>
+        <SectionHeader
+          label="L'ÉVALUATION ÉLÉGANTE"
+          title="Resonance & Acclaim"
+          description="Read the experiences of modern curators who have made CELÉRO their signature olfactory statement."
+          align="center"
+          maxDescWidth="max-w-lg"
+          className="gap-4 px-6"
+        />
 
         {/* Infinite Marquee Container */}
         <div className="relative w-full overflow-hidden py-4 flex before:absolute before:left-0 before:top-0 before:h-full before:w-20 sm:before:w-40 before:bg-gradient-to-r before:from-[#02020a] before:to-transparent before:z-10 after:absolute after:right-0 after:top-0 after:h-full after:w-20 sm:after:w-40 after:bg-gradient-to-l after:from-[#02020a] after:to-transparent after:z-10">

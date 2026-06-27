@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion';
 import chatgpt_hero from '../assets/chatgpt_hero.png';
+import { scrollToSection } from '../utils/scrollToSection';
+import BackgroundGlow from './BackgroundGlow';
 
 // Custom SVG Blue Flower styled as the decorative floral elements in the reference image
 const BlueFlower = ({ className, delay = 0, scale = 1 }) => (
@@ -68,20 +70,12 @@ const BlueFlower = ({ className, delay = 0, scale = 1 }) => (
 );
 
 export default function Hero() {
-  const handleScrollDown = () => {
-    const target = document.querySelector('#collection');
-    if (target && window.lenis) {
-      window.lenis.scrollTo(target, { offset: -80 });
-    } else if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  const handleScrollDown = () => scrollToSection('#collection');
 
   return (
     <section className="relative w-full min-h-screen bg-[#02020a] overflow-hidden flex flex-col justify-between pt-28 pb-24 px-6 sm:px-12 md:px-20 select-none">
       
-      {/* Background cinematic spot glow */}
-      <div className="absolute top-[35%] left-[50%] -translate-x-1/2 w-[350px] sm:w-[600px] h-[350px] sm:h-[600px] bg-blue-700/5 rounded-full blur-[100px] sm:blur-[220px] pointer-events-none" />
+      <BackgroundGlow className="top-[35%] left-[50%] -translate-x-1/2 w-[350px] sm:w-[600px] h-[350px] sm:h-[600px] bg-blue-700/5 blur-[100px] sm:blur-[220px]" />
 
       {/* TOP HEADER: Pre-header tagline */}
       <motion.div

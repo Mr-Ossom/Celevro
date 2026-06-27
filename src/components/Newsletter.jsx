@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiMail, FiArrowRight, FiCheckCircle } from 'react-icons/fi';
+import SectionHeader from './SectionHeader';
+import BackgroundGlow from './BackgroundGlow';
 
 export default function Newsletter() {
   const [email, setEmail] = useState('');
@@ -19,20 +21,19 @@ export default function Newsletter() {
       id="newsletter" 
       className="relative w-full py-24 bg-[#050515]/60 overflow-hidden px-6 md:px-12 border-t border-white/5"
     >
-      {/* Background radial cyan spotlight */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-cyan-500/5 rounded-full blur-[150px] pointer-events-none" />
+      <BackgroundGlow className="top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-cyan-500/5 blur-[150px]" />
 
       <div className="max-w-4xl mx-auto glassmorphism p-10 md:p-16 flex flex-col items-center text-center gap-8 border-white/10 hover:border-cyan-400/20 shadow-[0_30px_60px_rgba(0,0,0,0.5)] transition-all duration-700">
         
-        <div className="flex flex-col gap-3 max-w-xl">
-          <span className="font-sans text-[10px] text-cyan-400 tracking-[0.3em] uppercase font-bold">L'ADMISSION PRIVÉE</span>
-          <h2 className="font-serif text-3xl md:text-4xl text-white tracking-wide">
-            Subscribe to the Private List
-          </h2>
-          <p className="font-sans text-xs md:text-sm text-gray-400 leading-relaxed font-light mt-2">
-            Enter the inner circle of CELÉRO. Gain priority access to limited olfactory batch releases, private collection launches, and sensory exhibitions.
-          </p>
-        </div>
+        <SectionHeader
+          label="L'ADMISSION PRIVÉE"
+          title="Subscribe to the Private List"
+          description="Enter the inner circle of CELÉRO. Gain priority access to limited olfactory batch releases, private collection launches, and sensory exhibitions."
+          align="center"
+          titleSize="text-3xl md:text-4xl"
+          maxDescWidth="max-w-xl"
+          className="max-w-xl"
+        />
 
         <AnimatePresence mode="wait">
           {!submitted ? (
