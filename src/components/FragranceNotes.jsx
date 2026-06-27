@@ -13,8 +13,11 @@ export default function FragranceNotes() {
   const cardsContainerRef = useRef(null);
 
   useEffect(() => {
+    if (!cardsContainerRef.current || !sectionRef.current) return;
+
     const cards = cardsContainerRef.current.querySelectorAll('.note-card');
-    
+    if (!cards.length) return;
+
     const trigger = gsap.fromTo(cards,
       { opacity: 0, y: 80 },
       {

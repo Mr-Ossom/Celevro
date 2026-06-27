@@ -5,13 +5,24 @@ import { FiMail, FiArrowRight, FiCheckCircle } from 'react-icons/fi';
 export default function Newsletter() {
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState('');
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (email.trim() && email.includes('@')) {
-      setSubmitted(true);
-      setEmail('');
+    setError('');
+
+    const trimmed = email.trim();
+    if (!trimmed) {
+      setError('Please enter your email address.');
+      return;
     }
+    if (!trimmed.includes('@') || !trimmed.includes('.')) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+
+    setSubmitted(true);
+    setEmail('');
   };
 
   return (
@@ -61,6 +72,11 @@ export default function Newsletter() {
               >
                 Join <FiArrowRight className="w-3.5 h-3.5" />
               </button>
+              {error && (
+                <p className="w-full text-center font-sans text-xs text-red-400 mt-1">
+                  {error}
+                </p>
+              )}
             </motion.form>
           ) : (
             <motion.div 

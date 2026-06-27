@@ -50,8 +50,11 @@ export default function SignatureCollection() {
   ];
 
   useEffect(() => {
+    if (!containerRef.current || !sectionRef.current) return;
+
     const cards = containerRef.current.querySelectorAll('.collection-card');
-    
+    if (!cards.length) return;
+
     const trigger = gsap.fromTo(cards,
       { opacity: 0, y: 60 },
       {
