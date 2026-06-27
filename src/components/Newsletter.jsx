@@ -6,9 +6,14 @@ export default function Newsletter() {
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
+  const isValidEmail = (value) => {
+    const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return pattern.test(value);
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (email.trim() && email.includes('@')) {
+    if (isValidEmail(email)) {
       setSubmitted(true);
       setEmail('');
     }

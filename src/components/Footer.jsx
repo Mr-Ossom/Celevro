@@ -59,9 +59,9 @@ export default function Footer() {
           </span>
           
           <div className="flex items-center gap-6">
-            <a href="#" className="text-gray-500 hover:text-cyan-400 hover:shadow-[0_0_10px_rgba(6,182,212,0.4)] transition-all p-1.5 rounded-full border border-transparent hover:border-cyan-400/20 bg-white/0 hover:bg-cyan-500/5"><FiInstagram className="w-4 h-4" /></a>
-            <a href="#" className="text-gray-500 hover:text-cyan-400 hover:shadow-[0_0_10px_rgba(6,182,212,0.4)] transition-all p-1.5 rounded-full border border-transparent hover:border-cyan-400/20 bg-white/0 hover:bg-cyan-500/5"><FiTwitter className="w-4 h-4" /></a>
-            <a href="#" className="text-gray-500 hover:text-cyan-400 hover:shadow-[0_0_10px_rgba(6,182,212,0.4)] transition-all p-1.5 rounded-full border border-transparent hover:border-cyan-400/20 bg-white/0 hover:bg-cyan-500/5"><FiFacebook className="w-4 h-4" /></a>
+            <a href="#" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-cyan-400 hover:shadow-[0_0_10px_rgba(6,182,212,0.4)] transition-all p-1.5 rounded-full border border-transparent hover:border-cyan-400/20 bg-white/0 hover:bg-cyan-500/5"><FiInstagram className="w-4 h-4" /></a>
+            <a href="#" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-cyan-400 hover:shadow-[0_0_10px_rgba(6,182,212,0.4)] transition-all p-1.5 rounded-full border border-transparent hover:border-cyan-400/20 bg-white/0 hover:bg-cyan-500/5"><FiTwitter className="w-4 h-4" /></a>
+            <a href="#" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-cyan-400 hover:shadow-[0_0_10px_rgba(6,182,212,0.4)] transition-all p-1.5 rounded-full border border-transparent hover:border-cyan-400/20 bg-white/0 hover:bg-cyan-500/5"><FiFacebook className="w-4 h-4" /></a>
           </div>
         </div>
 
