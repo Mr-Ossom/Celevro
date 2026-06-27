@@ -1,41 +1,20 @@
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useScrollReveal } from '../utils/useScrollReveal';
+import SectionHeader from './SectionHeader';
+import BackgroundGlow from './BackgroundGlow';
 
 import topBg from '../assets/collection_2.png';
 import heartBg from '../assets/collection_3.png';
 import baseBg from '../assets/collection_1.png';
 
-gsap.registerPlugin(ScrollTrigger);
-
 export default function FragranceNotes() {
-  const sectionRef = useRef(null);
-  const cardsContainerRef = useRef(null);
-
-  useEffect(() => {
-    const cards = cardsContainerRef.current.querySelectorAll('.note-card');
-    
-    const trigger = gsap.fromTo(cards,
-      { opacity: 0, y: 80 },
-      {
-        opacity: 1,
-        y: 0,
-        stagger: 0.2,
-        duration: 1.4,
-        ease: 'power4.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 75%',
-          toggleActions: 'play none none none',
-        }
-      }
-    );
-
-    return () => {
-      if (trigger.scrollTrigger) trigger.scrollTrigger.kill();
-      trigger.kill();
-    };
-  }, []);
+  const { sectionRef, containerRef: cardsContainerRef } = useScrollReveal({
+    childSelector: '.note-card',
+    y: 80,
+    stagger: 0.2,
+    duration: 1.4,
+    ease: 'power4.out',
+    start: 'top 75%',
+  });
 
   const notes = [
     {
@@ -73,20 +52,19 @@ export default function FragranceNotes() {
       ref={sectionRef} 
       className="relative w-full py-24 md:py-32 bg-[#050515]/60 overflow-hidden px-6 md:px-12 border-t border-white/5"
     >
-      <div className="absolute top-0 left-0 w-full h-full bg-[#02020b]/40 pointer-events-none" />
+      <BackgroundGlow className="top-0 left-0 w-full h-full bg-[#02020b]/40 rounded-none" />
 
       <div className="max-w-7xl mx-auto flex flex-col gap-16 relative z-10">
         
         {/* Section Header */}
-        <div className="flex flex-col items-center text-center gap-4">
-          <span className="font-sans text-[10px] text-cyan-400 tracking-[0.3em] uppercase font-bold">L'ARCHITECTURE OLFACTIVE</span>
-          <h2 className="font-serif text-4xl md:text-5xl text-white tracking-wide max-w-2xl">
-            Fragrance Chronology
-          </h2>
-          <p className="font-sans text-sm text-gray-400 max-w-xl leading-relaxed font-light mt-2">
-            A luxury scent evolves over time. Witness the layered timeline of top, heart, and base notes as they react with your skin.
-          </p>
-        </div>
+        <SectionHeader
+          label="L'ARCHITECTURE OLFACTIVE"
+          title="Fragrance Chronology"
+          description="A luxury scent evolves over time. Witness the layered timeline of top, heart, and base notes as they react with your skin."
+          align="center"
+          maxDescWidth="max-w-xl"
+          className="gap-4"
+        />
 
         {/* Notes Grid */}
         <div 

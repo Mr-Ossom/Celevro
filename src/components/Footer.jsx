@@ -1,16 +1,10 @@
 import { FiInstagram, FiTwitter, FiFacebook } from 'react-icons/fi';
+import { scrollToSection } from '../utils/scrollToSection';
 
 export default function Footer() {
-  const scrollToSection = (e, id) => {
+  const handleNavClick = (e, id) => {
     e.preventDefault();
-    const target = document.querySelector(id);
-    if (target) {
-      if (window.lenis) {
-        window.lenis.scrollTo(target, { offset: -80 });
-      } else {
-        target.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
+    scrollToSection(id);
   };
 
   return (
@@ -34,10 +28,10 @@ export default function Footer() {
           <div className="md:col-span-4 flex flex-col gap-4">
             <span className="font-sans text-[10px] text-gray-400 tracking-[0.2em] uppercase font-bold">Navigation</span>
             <div className="grid grid-cols-2 gap-2">
-              <a href="#collection" onClick={(e) => scrollToSection(e, '#collection')} className="font-sans text-[11px] text-gray-500 hover:text-cyan-400 transition-colors py-1">Collection</a>
-              <a href="#story" onClick={(e) => scrollToSection(e, '#story')} className="font-sans text-[11px] text-gray-500 hover:text-cyan-400 transition-colors py-1">Story</a>
-              <a href="#notes" onClick={(e) => scrollToSection(e, '#notes')} className="font-sans text-[11px] text-gray-500 hover:text-cyan-400 transition-colors py-1">Chronology</a>
-              <a href="#testimonials" onClick={(e) => scrollToSection(e, '#testimonials')} className="font-sans text-[11px] text-gray-500 hover:text-cyan-400 transition-colors py-1">Testimonials</a>
+              <a href="#collection" onClick={(e) => handleNavClick(e, '#collection')} className="font-sans text-[11px] text-gray-500 hover:text-cyan-400 transition-colors py-1">Collection</a>
+              <a href="#story" onClick={(e) => handleNavClick(e, '#story')} className="font-sans text-[11px] text-gray-500 hover:text-cyan-400 transition-colors py-1">Story</a>
+              <a href="#notes" onClick={(e) => handleNavClick(e, '#notes')} className="font-sans text-[11px] text-gray-500 hover:text-cyan-400 transition-colors py-1">Chronology</a>
+              <a href="#testimonials" onClick={(e) => handleNavClick(e, '#testimonials')} className="font-sans text-[11px] text-gray-500 hover:text-cyan-400 transition-colors py-1">Testimonials</a>
             </div>
           </div>
 

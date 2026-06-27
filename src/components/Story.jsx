@@ -3,6 +3,8 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { FiAward, FiClock, FiShield } from 'react-icons/fi';
 import storyImage from '../assets/story_ingredients.png';
+import SectionHeader from './SectionHeader';
+import BackgroundGlow from './BackgroundGlow';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -79,22 +81,22 @@ export default function Story() {
       className="relative w-full py-24 md:py-32 bg-[#02020a] overflow-hidden px-6 md:px-12 border-t border-white/5"
     >
       {/* Background ambient lighting */}
-      <div className="absolute top-[20%] right-[-10%] w-[400px] h-[400px] bg-cyan-600/5 rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute bottom-[10%] left-[-10%] w-[300px] h-[300px] bg-blue-600/5 rounded-full blur-[140px] pointer-events-none" />
+      <BackgroundGlow className="top-[20%] right-[-10%] w-[400px] h-[400px] bg-cyan-600/5 blur-[160px]" />
+      <BackgroundGlow className="bottom-[10%] left-[-10%] w-[300px] h-[300px] bg-blue-600/5 blur-[140px]" />
 
       <div className="max-w-7xl mx-auto grid md:grid-cols-12 items-center gap-12 lg:gap-20">
         
         {/* LEFT COLUMN: Narrative & philosophy cards */}
         <div className="md:col-span-7 flex flex-col gap-8">
           
-          <div ref={textRef} className="flex flex-col gap-4">
-            <span className="font-sans text-[10px] text-cyan-400 tracking-[0.3em] uppercase font-bold">NOTRE PHILOSOPHIE</span>
-            <h2 className="font-serif text-4xl md:text-5xl text-white tracking-wide">
-              Cinematic Scent, Eternal Elegance
-            </h2>
-            <p className="font-sans text-sm text-gray-400 leading-relaxed font-light mt-4 max-w-2xl">
-              CELÉRO was born from a desire to merge avant-garde visual styling with the timeless traditions of luxury perfumery. We view fragrance not as a mere cosmetic accessory, but as an invisible film, a sensory cinematic campaign projected directly onto the skin.
-            </p>
+          <div ref={textRef}>
+            <SectionHeader
+              label="NOTRE PHILOSOPHIE"
+              title="Cinematic Scent, Eternal Elegance"
+              description="CELÉRO was born from a desire to merge avant-garde visual styling with the timeless traditions of luxury perfumery. We view fragrance not as a mere cosmetic accessory, but as an invisible film, a sensory cinematic campaign projected directly onto the skin."
+              maxDescWidth="max-w-2xl"
+              className="gap-4"
+            />
           </div>
 
           {/* Philosophy list */}

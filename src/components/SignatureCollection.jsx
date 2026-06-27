@@ -1,18 +1,22 @@
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { FiShoppingBag } from 'react-icons/fi';
+import { useScrollReveal } from '../utils/useScrollReveal';
+import SectionHeader from './SectionHeader';
+import BackgroundGlow from './BackgroundGlow';
 
 import col1 from '../assets/collection_1.png';
 import col2 from '../assets/collection_2.png';
 import col3 from '../assets/collection_3.png';
 import col4 from '../assets/collection_4.png';
 
-gsap.registerPlugin(ScrollTrigger);
-
 export default function SignatureCollection() {
-  const sectionRef = useRef(null);
-  const containerRef = useRef(null);
+  const { sectionRef, containerRef } = useScrollReveal({
+    childSelector: '.collection-card',
+    y: 60,
+    stagger: 0.15,
+    duration: 1.2,
+    ease: 'power4.out',
+    start: 'top 75%',
+  });
 
   const products = [
     {
@@ -49,50 +53,22 @@ export default function SignatureCollection() {
     },
   ];
 
-  useEffect(() => {
-    const cards = containerRef.current.querySelectorAll('.collection-card');
-    
-    const trigger = gsap.fromTo(cards,
-      { opacity: 0, y: 60 },
-      {
-        opacity: 1,
-        y: 0,
-        stagger: 0.15,
-        duration: 1.2,
-        ease: 'power4.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 75%',
-          toggleActions: 'play none none none',
-        }
-      }
-    );
-
-    return () => {
-      if (trigger.scrollTrigger) trigger.scrollTrigger.kill();
-      trigger.kill();
-    };
-  }, []);
-
   return (
     <section 
       id="collection" 
       ref={sectionRef} 
       className="relative w-full py-24 md:py-32 bg-[#050515]/60 overflow-hidden px-6 md:px-12 border-t border-white/5"
     >
-      {/* Background glow shadow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-blue-600/5 rounded-full blur-[150px] pointer-events-none" />
+      <BackgroundGlow className="top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-blue-600/5 blur-[150px]" />
 
       <div className="max-w-7xl mx-auto flex flex-col gap-12 relative z-10">
         
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="flex flex-col gap-3">
-            <span className="font-sans text-[10px] text-cyan-400 tracking-[0.3em] uppercase font-bold">L'ART DE LA PARFUMERIE</span>
-            <h2 className="font-serif text-4xl md:text-5xl text-white tracking-wide">
-              Signature Collection
-            </h2>
-          </div>
+          <SectionHeader
+            label="L'ART DE LA PARFUMERIE"
+            title="Signature Collection"
+          />
           <p className="font-sans text-sm text-gray-400 max-w-md leading-relaxed font-light">
             Each flacon represents a distinct sensory dimension, meticulously composed with rare ingredients and enclosed in architectural glass.
           </p>
